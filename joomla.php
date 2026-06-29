@@ -319,8 +319,6 @@ echo "<div class='hint'>Kosongkan untuk auto detect</div>";
 echo "</div>";
 echo "<button type='submit' name='create' class='btn'>Buat Admin Baru</button>";
 echo "</form>";
-
-echo "<p style='color:#888;margin-top:20px;font-size:12px;'>Password digenerate otomatis setiap kali</p>";
 echo "</div>";
 
 ?>
